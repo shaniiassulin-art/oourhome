@@ -1187,7 +1187,7 @@ function renderPage(){
 function renderTaskList(f){
   const v=viewOf(page);
   const items=allTasks().filter(t=>taskMatch(t,f));
-  items.sort(f.sort==="late"?(a,b)=>(a.rem??1e9)-(b.rem??1e9)||defaultSort(a,b):f.sort==="name"?(a,b)=>unsched(a,b)||a.name.localeCompare(b.name,"he"):defaultSort);
+  items.sort(f.sort==="late"?(a,b)=>(a.rem??1e9)-(b.rem??1e9)||defaultSort(a,b):f.sort==="name"?(a,b)=>a.name.localeCompare(b.name,"he"):defaultSort);
   const h=`<div class="page-head"><div><b>${esc(v?v.name:"כל המשימות")}</b>${selSet?`<span>${selSet.size?`נבחרו ${selSet.size} משימות`:"סמני משימות להוספה לשבוע"}</span>`:items.length===tasks.size?"":`<span>${items.length} מתוך ${tasks.size} משימות</span>`}</div>${toolIcons("tasks",f)}</div>`+activeChips("tasks",f)+selBar();
   if(!tasks.size)return h+`<div class="empty"><b>עוד אין משימות</b>לחצי על + כדי להוסיף את הראשונה.</div>`;
   if(!items.length)return h+`<div class="empty"><b>אין משימות שמתאימות</b>אפשר לשנות את החיפוש או הסינון.</div>`;
