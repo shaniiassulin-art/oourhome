@@ -842,7 +842,9 @@ function remLabel(r){
 function intLabel(n){return n?({7:"כל שבוע",14:"כל שבועיים",21:"כל 3 שבועות",28:"כל 4 שבועות",56:"כל חודשיים",90:"כל 3 חודשים"})[n]||("כל "+n+" ימים"):"בלי תדירות"}
 const intShort=n=>({3:"3 ימים",7:"שבוע",14:"שבועיים",21:"3 שבועות",28:"חודש",56:"חודשיים",90:"3 חודשים"})[n]||(n+" ימים");
 /* default order: smallest frequency first, then the most overdue first */
-function defaultSort(a,b){return (a.interval||1e6)-(b.interval||1e6)||(a.rem??1e9)-(b.rem??1e9)||a.name.localeCompare(b.name,"he")}
+/* tasks with no date yet always go last */
+const unsched=(a,b)=>(a.rem==null)-(b.rem==null);
+function defaultSort(a,b){return unsched(a,b)||(a.interval||1e6)-(b.interval||1e6)||(a.rem??1e9)-(b.rem??1e9)||a.name.localeCompare(b.name,"he")}
 
 /* ---------- store ----------
    One shared collection holds tasks, shopping items (kind:"shop") and a "_settings" document. */
@@ -1185,7 +1187,7 @@ function renderPage(){
 function renderTaskList(f){
   const v=viewOf(page);
   const items=allTasks().filter(t=>taskMatch(t,f));
-  items.sort(f.sort==="late"?(a,b)=>(a.rem??1e9)-(b.rem??1e9)||defaultSort(a,b):f.sort==="name"?(a,b)=>a.name.localeCompare(b.name,"he"):defaultSort);
+  items.sort(f.sort==="late"?(a,b)=>(a.rem??1e9)-(b.rem??1e9)||defaultSort(a,b):f.sort==="name"?(a,b)=>unsched(a,b)||a.name.localeCompare(b.name,"he"):defaultSort);
   const h=`<div class="page-head"><div><b>${esc(v?v.name:"כל המשימות")}</b>${selSet?`<span>${selSet.size?`נבחרו ${selSet.size} משימות`:"סמני משימות להוספה לשבוע"}</span>`:items.length===tasks.size?"":`<span>${items.length} מתוך ${tasks.size} משימות</span>`}</div>${toolIcons("tasks",f)}</div>`+activeChips("tasks",f)+selBar();
   if(!tasks.size)return h+`<div class="empty"><b>עוד אין משימות</b>לחצי על + כדי להוסיף את הראשונה.</div>`;
   if(!items.length)return h+`<div class="empty"><b>אין משימות שמתאימות</b>אפשר לשנות את החיפוש או הסינון.</div>`;
