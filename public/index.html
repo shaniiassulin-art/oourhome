@@ -811,6 +811,38 @@ body[data-zone="home"] .menu{top:calc(20px + env(safe-area-inset-top,0px))}
 #sheet[data-mode="new"] .sheet-x::after{content:"ביטול"}
 #sheet[data-mode="edit"] .sheet-x::after{content:"סגירה"}
 #sh-save{background:var(--accent-deep);border-color:var(--accent-deep);border-radius:16px;min-height:54px}
+
+/* ---- home, closer to the mock-up ---- */
+body[data-zone="home"] header.top{display:none}
+.hero{position:relative;margin:-16px -16px 0;padding:calc(16px + env(safe-area-inset-top,0px)) 22px 92px;overflow:hidden;background:#EDE7DE;min-height:300px}
+.hero-art{position:absolute;inset:0;width:100%;height:100%}
+.hero-bar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;margin-bottom:58px}
+.hero-b{width:42px;height:42px;border:0;background:transparent;color:#2B2A26;display:grid;place-items:center;border-radius:50%;cursor:pointer}
+.hero-b .ic{width:24px;height:24px}
+.hero h2{position:relative;font-size:46px;font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.02;color:#1E1F1C}
+.hero p{position:relative;margin:0;color:#2A2A26;font-size:17px}
+.leaves{display:none}
+.tiles{position:relative;margin:-64px 0 18px;gap:14px}
+.tile{min-height:132px;border-radius:20px;padding:18px 18px 16px;background:#2F5B45;box-shadow:0 10px 26px rgba(34,64,48,.25)}
+.tile .ic{width:30px;height:30px;margin-bottom:14px;stroke-width:1.6}
+.tile b{font-size:19px}
+.tile span{font-size:15px;opacity:.82;margin-top:2px}
+.tile i{top:auto;bottom:16px;left:18px;font-size:20px;opacity:.95}
+.today{border-radius:22px;padding:4px 18px 6px}
+.today-h{padding:16px 0 12px}
+.today-h b{font-size:22px}
+.today-h span{font-size:14px;color:var(--ink)}
+.trow{padding:14px 0;gap:14px;grid-template-columns:auto 1fr auto}
+.trow .name{font-size:17px;font-weight:500}
+.trow .meta{font-size:14.5px;color:var(--muted)}
+.tic{width:46px;height:46px;background:#F1EFEA}
+.tic .ic{width:22px;height:22px}
+.trow .check{width:26px;height:26px;border:1.6px solid #9B9D98}
+.today-more{font-size:15px;padding:12px 0 10px;text-align:left}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(to bottom,transparent,var(--bg))}
+.hero>*:not(.hero-art){z-index:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#1A1C19}:root:not([data-theme="light"]) .hero-art{opacity:.22}:root:not([data-theme="light"]) .hero h2,:root:not([data-theme="light"]) .hero p,:root:not([data-theme="light"]) .hero-b{color:var(--ink)}:root:not([data-theme="light"]) .tic{background:var(--sunk)}:root:not([data-theme="light"]) .tile{background:#2F5B45;color:#fff}}
+:root[data-theme="dark"] .hero{background:#1A1C19}:root[data-theme="dark"] .hero-art{opacity:.22}:root[data-theme="dark"] .hero h2,:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .hero-b{color:var(--ink)}:root[data-theme="dark"] .tic{background:var(--sunk)}:root[data-theme="dark"] .tile{background:#2F5B45;color:#fff}
 </style>
 
 <div class="wrap">
@@ -1427,20 +1459,41 @@ function taskIcon(name){const n=name||"";
   const m=[[/מקרר/,'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6.5v1.5M9 13v2"/>'],[/תנור|כיריים/,'<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 8.5h17M7 6.3h.01M10 6.3h.01"/><rect x="7" y="11.5" width="10" height="5.5" rx="1"/>'],[/מצע|מיטה|כרית/,'<path d="M3 18V8M3 14h18v4M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5M6.5 11.5h.01"/>'],[/כביסה|כביסות|מכונת/,'<rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="12" cy="13" r="4.2"/><path d="M7.5 6h.01M10 6h.01"/>'],[/שירותים|אסלה|אמבט|מקלחת/,'<path d="M4 12h16v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM6 12V5.5A2.5 2.5 0 0 1 8.5 3H9M7 20l-1 1.5M17 20l1 1.5"/>'],[/צמח|עציץ|גינה/,'<path d="M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5zM8 21h8"/>'],[/אבק|שטיפה|ספונג|ניקוי|ניקיון|לנקות|חלונות/,'<path d="M8 9h6v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM9 9V6h4v3M13 6l3-2M17 6h1.5M17 8.5l1.3.8M17 3.5l1.3-.8"/>']];
   for(const[r,d]of m)if(r.test(n))return `<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   return SVGI.check}
+/* the plant and the window light at the top of the home page (drawn, no photo) */
+const HERO_ART=(()=>{
+  const leaf=(x,y,r,l,w)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C${w} ${-l*.25} ${w} ${-l*.75} 0 ${-l}C${-w} ${-l*.75} ${-w} ${-l*.25} 0 0z" fill="url(#lf)"/><path d="M0 -2V${-l+4}" stroke="#7FA36F" stroke-opacity=".45" stroke-width="1.1" fill="none"/></g>`;
+  const L=[[46,8,200,46,15],[62,20,120,40,13],[66,40,215,44,14],[86,52,110,42,13],[92,74,230,40,13],[112,84,100,40,12],[120,108,220,38,12],[140,116,95,36,12],[148,140,215,34,11],[170,146,120,30,10],[24,26,250,40,13],[40,52,170,36,12]];
+  const branch=`<path d="M-6 2C40 30 80 60 120 98S170 150 190 160" stroke="#3B5A3A" stroke-width="3" fill="none" stroke-linecap="round"/>`+L.map(q=>leaf(...q)).join("");
+  return `<svg class="hero-art" viewBox="0 0 390 330" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="wall" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EEE6"/><stop offset=".55" stop-color="#E6DED2"/><stop offset="1" stop-color="#F7F5F0"/></linearGradient>
+      <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E7A47"/><stop offset="1" stop-color="#22402A"/></linearGradient>
+      <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="shade"><feGaussianBlur stdDeviation="3.2"/></filter>
+    </defs>
+    <rect width="390" height="330" fill="url(#wall)"/>
+    <g filter="url(#soft)" opacity="1"><polygon points="250,-20 330,-20 170,330 90,330" fill="url(#ray)"/><polygon points="355,-20 420,-20 300,330 235,330" fill="url(#ray)" opacity=".7"/></g>
+    <g filter="url(#shade)" opacity=".13" transform="translate(120 58) scale(.95)"><g fill="#2B2620">${branch.replace(/url\(#lf\)/g,"#2B2620").replace(/stroke="#3B5A3A"/,'stroke="#2B2620"')}</g></g>
+    <g transform="translate(-34 -24) scale(.82)">${branch}</g>
+  </svg>`})();
 function renderHome(){
   const all=allTasks();
   const fixed=all.filter(t=>isAlways(catKeyOf("tasks",t))),todo=[...fixed.filter(t=>!doneThisWeek(t)),...all.filter(t=>t.thisWeek&&!isAlways(catKeyOf("tasks",t)))].sort(defaultSort);
-  const items=[...shop.values()].filter(it=>!it.bought),urgent=items.filter(it=>sectionOf(it.cat)==="urgent").length;
-  const show=todo.slice(0,4),hd=hebDate();
-  const leaves=`<svg class="leaves" viewBox="0 0 220 200" aria-hidden="true"><g fill="currentColor"><path d="M-10 40 C60 60 120 90 210 170" stroke="currentColor" stroke-width="3" fill="none"/>${[[30,52,-30],[58,62,20],[78,78,-40],[104,92,15],[122,108,-35],[146,124,25],[160,140,-20],[186,156,30]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y-14}" rx="9" ry="20" transform="rotate(${r} ${x} ${y})"/><ellipse cx="${x+6}" cy="${y+14}" rx="8" ry="18" transform="rotate(${r+70} ${x} ${y})"/>`).join("")}</g></svg>`;
-  let h=`<section class="hero">${leaves}<h2>הבית שלנו</h2><p>${weekday()}, ${new Intl.DateTimeFormat("he",{day:"numeric",month:"long",year:"numeric"}).format(parse(TODAY))}${hd?`<br><span>${hd}</span>`:""}</p></section>
+  const today=todo.filter(t=>t.rem!=null&&t.rem<=0),list=today.length?today:todo,label=today.length?"להיום":"השבוע";
+  const items=[...shop.values()].filter(it=>!it.bought);
+  const show=list.slice(0,3);
+  const dots=`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>`;
+  let h=`<section class="hero">${HERO_ART}
+    <div class="hero-bar"><button type="button" class="hero-b" data-area="tasks" data-topage="week" aria-label="משימות לשבוע">${SVGI.cal}</button><button type="button" class="hero-b" id="hero-more" aria-label="עוד פעולות">${dots}</button></div>
+    <h2>הבית שלנו</h2><p>${weekday()}, ${new Intl.DateTimeFormat("he",{day:"numeric",month:"long",year:"numeric"}).format(parse(TODAY))}</p></section>
   <div class="tiles">
-    <button type="button" class="tile" data-area="tasks" data-topage="week">${SVGI.check}<b>משימות בית</b><span>${todo.length?`${todo.length} לשבוע`:"הכול בוצע"}</span><i aria-hidden="true">←</i></button>
-    <button type="button" class="tile" data-area="shop">${SVGI.cart}<b>רשימת קניות</b><span>${items.length} פריטים${urgent?` · ${urgent} דחוף`:""}</span><i aria-hidden="true">←</i></button>
+    <button type="button" class="tile" data-area="tasks" data-topage="week">${SVGI.check}<b>משימות בית</b><span>${todo.length?`${todo.length} לשבוע`:"הכול בוצע"}</span><i aria-hidden="true">→</i></button>
+    <button type="button" class="tile" data-area="shop">${SVGI.cart}<b>רשימת קניות</b><span>${items.length} פריטים</span><i aria-hidden="true">→</i></button>
   </div>
-  <section class="today"><div class="today-h"><b>השבוע</b><span>${todo.length?`${todo.length} משימות`:""}</span></div>`;
-  h+=show.length?show.map(t=>`<div class="trow s-${statusOf(t.rem)}" data-id="${t.id}"><span class="tic">${taskIcon(t.name)}</span><button class="body" data-open="${t.id}"><span class="name">${esc(t.name)}</span><span class="meta">${intLabel(t.interval)}${t.rem!=null&&t.rem<0?` · <em>${remLabel(t.rem)}</em>`:""}</span></button><button class="check" data-done="${t.id}" aria-label="סימון כבוצעה: ${esc(t.name)}">${IC.check}</button></div>`).join(""):`<p class="today-empty">כל המשימות של השבוע הושלמו</p>`;
-  h+=`${todo.length>show.length?`<button type="button" class="today-more" data-area="tasks" data-topage="week">עוד ${todo.length-show.length} ›</button>`:""}</section>`;
+  <section class="today"><div class="today-h"><b>${label}</b><span>${list.length?`${list.length} משימות`:""}</span></div>`;
+  h+=show.length?show.map(t=>`<div class="trow" data-id="${t.id}"><span class="tic">${taskIcon(t.name)}</span><button class="body" data-open="${t.id}"><span class="name">${esc(t.name)}</span><span class="meta">${intLabel(t.interval)}</span></button><button class="check" data-done="${t.id}" aria-label="סימון כבוצעה: ${esc(t.name)}">${IC.check}</button></div>`).join(""):`<p class="today-empty">כל המשימות של השבוע הושלמו</p>`;
+  h+=`<button type="button" class="today-more" data-area="tasks" data-topage="week">‹ עוד</button></section>`;
   return h;
 }
 function renderHistory(){
@@ -1880,6 +1933,7 @@ function openMenu(){
   $("#menu").innerHTML=h;$("#menu").hidden=false;$("#menu-scrim").hidden=false;$("#menu").querySelector("button")?.focus({preventScroll:true});
 }
 $("#hmore").onclick=()=>$("#menu").hidden?openMenu():closeMenu();
+document.addEventListener("click",e=>{if(e.target.closest("#hero-more")){e.stopPropagation();$("#menu").hidden?openMenu():closeMenu()}});
 $("#nav-manage").onclick=()=>$("#menu").hidden?openMenu():closeMenu();
 $("#menu-scrim").onclick=closeMenu;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
