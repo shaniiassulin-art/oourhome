@@ -814,8 +814,17 @@ body[data-zone="home"] .menu{top:calc(20px + env(safe-area-inset-top,0px))}
 
 /* ---- home, closer to the mock-up ---- */
 body[data-zone="home"] header.top{display:none}
-.hero{position:relative;margin:-16px -16px 0;padding:calc(16px + env(safe-area-inset-top,0px)) 22px 92px;overflow:hidden;background:#EDE7DE;min-height:300px}
-.hero-art{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;margin:-16px -16px 0;padding:calc(16px + env(safe-area-inset-top,0px)) 22px 92px;min-height:300px;background:none;isolation:isolate}
+/* the wall spans the whole screen, reaches above the top edge and melts into the page below: no visible edges */
+#home-bg{display:none;position:absolute;z-index:0;top:0;left:0;right:0;height:440px;pointer-events:none}
+body[data-zone="home"] #home-bg{display:block}
+body[data-zone="home"] .wrap{position:static}
+body[data-zone="home"] #main{position:relative;z-index:1}
+.hero-art{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(200deg,#F1ECE4 0%,#E8E0D4 45%,var(--bg) 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+.hero-art svg{position:absolute;left:0;top:env(safe-area-inset-top,0px);width:min(100vw,520px);height:auto}
+html:has(body[data-zone="home"]),body[data-zone="home"]{overflow-x:clip}
 .hero-bar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;margin-bottom:58px}
 .hero-b{width:42px;height:42px;border:0;background:transparent;color:#2B2A26;display:grid;place-items:center;border-radius:50%;cursor:pointer}
 .hero-b .ic{width:24px;height:24px}
@@ -839,14 +848,14 @@ body[data-zone="home"] header.top{display:none}
 .tic .ic{width:22px;height:22px}
 .trow .check{width:26px;height:26px;border:1.6px solid #9B9D98}
 .today-more{font-size:15px;padding:12px 0 10px;text-align:left}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(to bottom,transparent,var(--bg))}
-.hero>*:not(.hero-art){z-index:1}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#1A1C19}:root:not([data-theme="light"]) .hero-art{opacity:.22}:root:not([data-theme="light"]) .hero h2,:root:not([data-theme="light"]) .hero p,:root:not([data-theme="light"]) .hero-b{color:var(--ink)}:root:not([data-theme="light"]) .tic{background:var(--sunk)}:root:not([data-theme="light"]) .tile{background:#2F5B45;color:#fff}}
-:root[data-theme="dark"] .hero{background:#1A1C19}:root[data-theme="dark"] .hero-art{opacity:.22}:root[data-theme="dark"] .hero h2,:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .hero-b{color:var(--ink)}:root[data-theme="dark"] .tic{background:var(--sunk)}:root[data-theme="dark"] .tile{background:#2F5B45;color:#fff}
+.hero>*:not(.hero-art){position:relative;z-index:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-art{background:linear-gradient(200deg,#23251F 0%,#1B1D19 50%,var(--bg) 100%)}:root:not([data-theme="light"]) .hero-art svg{opacity:.3}:root:not([data-theme="light"]) .hero h2,:root:not([data-theme="light"]) .hero p,:root:not([data-theme="light"]) .hero-b{color:var(--ink)}:root:not([data-theme="light"]) .tic{background:var(--sunk)}:root:not([data-theme="light"]) .tile{background:#2F5B45;color:#fff}}
+:root[data-theme="dark"] .hero-art{background:linear-gradient(200deg,#23251F 0%,#1B1D19 50%,var(--bg) 100%)}:root[data-theme="dark"] .hero-art svg{opacity:.3}:root[data-theme="dark"] .hero h2,:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .hero-b{color:var(--ink)}:root[data-theme="dark"] .tic{background:var(--sunk)}:root[data-theme="dark"] .tile{background:#2F5B45;color:#fff}
 </style>
 
 <div class="wrap">
-  <header class="top" id="topbar">
+  <div id="home-bg" aria-hidden="true"></div>
+<header class="top" id="topbar">
     <h1>הבית שלנו</h1>
     <div class="hbtns">
       <button class="hb hb-add" id="hadd" type="button" aria-label="הוספה"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -1464,7 +1473,7 @@ const HERO_ART=(()=>{
   const leaf=(x,y,r,l,w)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C${w} ${-l*.25} ${w} ${-l*.75} 0 ${-l}C${-w} ${-l*.75} ${-w} ${-l*.25} 0 0z" fill="url(#lf)"/><path d="M0 -2V${-l+4}" stroke="#7FA36F" stroke-opacity=".45" stroke-width="1.1" fill="none"/></g>`;
   const L=[[46,8,200,46,15],[62,20,120,40,13],[66,40,215,44,14],[86,52,110,42,13],[92,74,230,40,13],[112,84,100,40,12],[120,108,220,38,12],[140,116,95,36,12],[148,140,215,34,11],[170,146,120,30,10],[24,26,250,40,13],[40,52,170,36,12]];
   const branch=`<path d="M-6 2C40 30 80 60 120 98S170 150 190 160" stroke="#3B5A3A" stroke-width="3" fill="none" stroke-linecap="round"/>`+L.map(q=>leaf(...q)).join("");
-  return `<svg class="hero-art" viewBox="0 0 390 330" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+  return `<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 390 330" preserveAspectRatio="xMinYMin meet">
     <defs>
       <linearGradient id="wall" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EEE6"/><stop offset=".55" stop-color="#E6DED2"/><stop offset="1" stop-color="#F7F5F0"/></linearGradient>
       <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E7A47"/><stop offset="1" stop-color="#22402A"/></linearGradient>
@@ -1472,11 +1481,10 @@ const HERO_ART=(()=>{
       <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
       <filter id="shade"><feGaussianBlur stdDeviation="3.2"/></filter>
     </defs>
-    <rect width="390" height="330" fill="url(#wall)"/>
     <g filter="url(#soft)" opacity="1"><polygon points="250,-20 330,-20 170,330 90,330" fill="url(#ray)"/><polygon points="355,-20 420,-20 300,330 235,330" fill="url(#ray)" opacity=".7"/></g>
     <g filter="url(#shade)" opacity=".13" transform="translate(120 58) scale(.95)"><g fill="#2B2620">${branch.replace(/url\(#lf\)/g,"#2B2620").replace(/stroke="#3B5A3A"/,'stroke="#2B2620"')}</g></g>
     <g transform="translate(-34 -24) scale(.82)">${branch}</g>
-  </svg>`})();
+  </svg></div>`})();
 function renderHome(){
   const all=allTasks();
   const fixed=all.filter(t=>isAlways(catKeyOf("tasks",t))),todo=[...fixed.filter(t=>!doneThisWeek(t)),...all.filter(t=>t.thisWeek&&!isAlways(catKeyOf("tasks",t)))].sort(defaultSort);
@@ -1484,7 +1492,8 @@ function renderHome(){
   const items=[...shop.values()].filter(it=>!it.bought);
   const show=list.slice(0,3);
   const dots=`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>`;
-  let h=`<section class="hero">${HERO_ART}
+  {const bg=$("#home-bg");if(!bg.firstChild)bg.innerHTML=HERO_ART}
+  let h=`<section class="hero">
     <div class="hero-bar"><button type="button" class="hero-b" data-area="tasks" data-topage="week" aria-label="משימות לשבוע">${SVGI.cal}</button><button type="button" class="hero-b" id="hero-more" aria-label="עוד פעולות">${dots}</button></div>
     <h2>הבית שלנו</h2><p>${weekday()}, ${new Intl.DateTimeFormat("he",{day:"numeric",month:"long",year:"numeric"}).format(parse(TODAY))}</p></section>
   <div class="tiles">
